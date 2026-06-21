@@ -1,0 +1,28 @@
+# Python
+.venv/
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+
+# PHP
+backend/vendor/
+
+# Secrets
+.env
+backend/.env
+
+# IDE / OS
+.idea/
+.vscode/
+*.swp
+Thumbs.db
+.DS_Store
+
+# Node (Fase 3+)
+node_modules/
+frontend/dist/
+
+# Datos locales / referencias no versionables
+ofertas_prueba.csv
+pdfdawex.pdf

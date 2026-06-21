@@ -1,0 +1,112 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://jobtrack.local/schemas/job-import.json",
+  "title": "JobTrack Job Import",
+  "description": "Contrato JSON devuelto por POST /import (FastAPI) y cacheado en job_postings.raw_json. Derivado de oferta_linkedin.json e oferta_indeed.json.",
+  "type": "object",
+  "required": ["site", "id", "job_url", "title", "company", "description"],
+  "properties": {
+    "site": {
+      "type": "string",
+      "enum": ["linkedin", "indeed"],
+      "description": "Portal de origen"
+    },
+    "id": {
+      "type": "string",
+      "pattern": "^(li|in)-",
+      "description": "Identificador interno (li-{job_id} | in-{jk})"
+    },
+    "job_url": {
+      "type": "string",
+      "format": "uri",
+      "description": "URL canónica de la oferta"
+    },
+    "job_url_direct": {
+      "type": ["string", "null"],
+      "format": "uri",
+      "description": "URL de aplicación directa si existe"
+    },
+    "title": {
+      "type": ["string", "null"]
+    },
+    "company": {
+      "type": ["string", "null"]
+    },
+    "company_url": {
+      "type": ["string", "null"],
+      "format": "uri"
+    },
+    "company_url_direct": {
+      "type": ["string", "null"],
+      "format": "uri"
+    },
+    "location": {
+      "type": ["string", "null"]
+    },
+    "date_posted": {
+      "type": ["string", "null"],
+      "format": "date",
+      "description": "ISO 8601 date (YYYY-MM-DD)"
+    },
+    "job_type": {
+      "oneOf": [
+        { "type": "string" },
+        { "type": "array", "items": { "type": "string" } },
+        { "type": "null" }
+      ]
+    },
+    "job_level": {
+      "type": ["string", "null"],
+      "description": "LinkedIn: seniority level"
+    },
+    "job_function": {
+      "type": ["string", "null"],
+      "description": "LinkedIn: job function category"
+    },
+    "company_industry": {
+      "type": ["string", "null"]
+    },
+    "company_logo": {
+      "type": ["string", "null"],
+      "format": "uri"
+    },
+    "description": {
+      "type": ["string", "null"],
+      "description": "Markdown"
+    },
+    "emails": {
+      "type": ["array", "null"],
+      "items": { "type": "string", "format": "email" }
+    },
+    "is_remote": {
+      "type": ["boolean", "null"],
+      "description": "Indeed: jobLocationType TELECOMMUTE"
+    },
+    "interval": {
+      "type": ["string", "null"],
+      "enum": ["yearly", "monthly", "weekly", "hourly", null]
+    },
+    "min_amount": {
+      "type": ["number", "null"]
+    },
+    "max_amount": {
+      "type": ["number", "null"]
+    },
+    "currency": {
+      "type": ["string", "null"]
+    },
+    "company_num_employees": {
+      "type": ["string", "null"]
+    },
+    "company_revenue": {
+      "type": ["string", "null"]
+    },
+    "company_description": {
+      "type": ["string", "null"]
+    },
+    "company_addresses": {
+      "type": ["string", "null"]
+    }
+  },
+  "additionalProperties": true
+}

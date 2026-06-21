@@ -1,0 +1,18 @@
+---
+description: JobTrack — contexto y reglas del proyecto para agentes
+alwaysApply: true
+---
+
+# JobTrack
+
+Antes de implementar, lee `docs/BRIEFING.md` y la fase activa en `docs/phases/`.
+
+## Reglas clave
+
+- Vue (5173) → Slim (8080) → FastAPI (8001). Vue nunca llama al scraper.
+- IA solo en Slim. JobSpy solo en Python 3.12 (`fetch_job.py`).
+- No `shell_exec` desde PHP — Guzzle HTTP al scraper.
+- No commitear salvo petición explícita del usuario.
+- 1 agente por fase; ver `AGENTS.md` y `docs/phases/`.
+- Memoria DAW en `docs/memoria/` — redactar en paralelo, no copiar pdfdawex.
+- Al cerrar sesión: entrada en `docs/registro/LOG.md` + actualizar `docs/registro/resumen.md` (ver `docs/METODOLOGIA.md`).
