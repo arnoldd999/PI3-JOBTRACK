@@ -8,9 +8,15 @@ __pycache__/
 # PHP
 backend/vendor/
 
+# CV uploads (per user, not in git)
+backend/storage/**
+!backend/storage/cvs/
+!backend/storage/cvs/.gitkeep
+
 # Secrets
 .env
 backend/.env
+frontend/.env
 
 # IDE / OS
 .idea/
@@ -23,6 +29,8 @@ Thumbs.db
 node_modules/
 frontend/dist/
 
-# Datos locales / referencias no versionables
+# Memoria — documentos generados (regenerar con scripts/build-memoria-*.ps1)
+docs/memoria/_memoria-*.md
+
+# Datos locales
 ofertas_prueba.csv
-pdfdawex.pdf

@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 420" width="820" height="420">
+  <title>Arquitectura JobTrack</title>
+  <defs>
+    <marker id="arrow" markerWidth="8" markerHeight="8" refX="7" refY="3" orient="auto">
+      <path d="M0,0 L7,3 L0,6 Z" fill="#2d5a4a"/>
+    </marker>
+  </defs>
+  <style>
+    .box { fill: #f5f8f6; stroke: #2d5a4a; stroke-width: 2; rx: 8; }
+    .box-ext { fill: #e8f0ec; stroke: #2d5a4a; stroke-width: 2; rx: 8; }
+    .title { font: bold 14px Arial, sans-serif; fill: #1a1a1a; }
+    .sub { font: 11px Arial, sans-serif; fill: #444; }
+    .layer { font: bold 12px Arial, sans-serif; fill: #2d5a4a; }
+    .arrow { stroke: #2d5a4a; stroke-width: 2; fill: none; marker-end: url(#arrow); }
+  </style>
+  <text x="410" y="28" text-anchor="middle" class="title">Arquitectura JobTrack</text>
+  <text x="60" y="75" class="layer">Cliente</text>
+  <rect x="200" y="50" width="420" height="70" class="box"/>
+  <text x="410" y="82" text-anchor="middle" class="title">Vue 3 + PrimeVue (Vite)</text>
+  <text x="410" y="102" text-anchor="middle" class="sub">Kanban, perfil, dashboard, modales IA</text>
+  <line x1="410" y1="120" x2="410" y2="150" class="arrow"/>
+  <text x="60" y="175" class="layer">API</text>
+  <rect x="200" y="150" width="420" height="70" class="box"/>
+  <text x="410" y="182" text-anchor="middle" class="title">Slim 4 (PHP) - REST + JWT</text>
+  <text x="410" y="202" text-anchor="middle" class="sub">Auth, candidaturas, importacion, servicios IA</text>
+  <line x1="280" y1="220" x2="200" y2="270" class="arrow"/>
+  <line x1="410" y1="220" x2="410" y2="270" class="arrow"/>
+  <line x1="540" y1="220" x2="620" y2="270" class="arrow"/>
+  <rect x="80" y="270" width="200" height="70" class="box-ext"/>
+  <text x="180" y="302" text-anchor="middle" class="title">PostgreSQL</text>
+  <text x="180" y="322" text-anchor="middle" class="sub">Docker Compose</text>
+  <rect x="310" y="270" width="200" height="70" class="box-ext"/>
+  <text x="410" y="302" text-anchor="middle" class="title">FastAPI</text>
+  <text x="410" y="322" text-anchor="middle" class="sub">JobSpy - scrape URL</text>
+  <rect x="540" y="270" width="200" height="70" class="box-ext"/>
+  <text x="640" y="302" text-anchor="middle" class="title">DeepSeek API</text>
+  <text x="640" y="322" text-anchor="middle" class="sub">IA: comparar, cartas, follow-up</text>
+  <line x1="180" y1="340" x2="180" y2="380" class="arrow" marker-end="none"/>
+  <text x="410" y="400" text-anchor="middle" class="sub">HTTP/JSON entre capas - Puertos dev: 5173, 8080, 8001, 5432</text>
+</svg>
